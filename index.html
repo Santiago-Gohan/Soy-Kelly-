@@ -70,7 +70,13 @@
     .kelly-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); position: relative; transform: rotate(1.5deg); transition: transform 0.3s ease; }
     .kelly-card:hover { transform: rotate(0deg) translateY(-4px); }
     .kelly-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-    .kelly-avatar { width: 56px; height: 56px; background: linear-gradient(135deg, #fce3d8, #f7c9ba); border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; flex-shrink: 0; }
+    .kelly-avatar { width: 56px; height: 56px; background: linear-gradient(135deg, #fce3d8, #f7c9ba); border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; flex-shrink: 0; transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease; }
+    .kelly-avatar.mood-switch { animation: moodPop 0.45s ease; }
+    @keyframes moodPop { 0% { transform: scale(0.85) rotate(-8deg); opacity: 0.5; } 50% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .kelly-avatar[data-mood="happy"] { background: linear-gradient(135deg, #fcebd8, #f7d7ba); box-shadow: 0 6px 14px rgba(255, 183, 120, 0.25); }
+    .kelly-avatar[data-mood="excited"] { background: linear-gradient(135deg, #ffe6c7, #ffcfa3); box-shadow: 0 6px 16px rgba(255, 170, 90, 0.28); }
+    .kelly-avatar[data-mood="thinking"] { background: linear-gradient(135deg, #e8efe9, #d6e5da); box-shadow: 0 6px 14px rgba(120, 160, 135, 0.22); }
+    .kelly-avatar[data-mood="supportive"] { background: linear-gradient(135deg, #f3e7e4, #ead7d2); box-shadow: 0 6px 14px rgba(190, 140, 130, 0.22); }
     .kelly-card-top .name { font-weight: 700; font-size: 1.05rem; margin: 0; }
     .kelly-card-top .role { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
     .status { margin-left: auto; font-size: 0.78rem; font-weight: 700; color: #2e8b6e; background: #eaf6f1; padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -247,7 +253,7 @@
         <div class="hero-visual">
           <div class="kelly-card">
             <div class="kelly-card-top">
-              <div class="kelly-avatar" aria-hidden="true">K</div>
+              <div class="kelly-avatar" id="kellyAvatar" data-mood="happy" aria-label="Kelly alegre" aria-hidden="true">😊</div>
               <div>
                 <p class="name">Kelly</p>
                 <p class="role">Asistente de proyectos web</p>
@@ -448,6 +454,43 @@
     const CITY = "Colombia"; // Cambia esto por tu ciudad, por ejemplo: "Bogotá"
 
     // ===========================
+    // EMOCIONES DE KELLY
+    // ===========================
+    const MOODS = {
+      happy:      { emoji: "😊", label: "alegre" },
+      excited:    { emoji: "🤩", label: "emocionada" },
+      thinking:   { emoji: "🤔", label: "pensativa" },
+      supportive: { emoji: "😔", label: "comprensiva" }
+    };
+
+    function setKellyMood(mood) {
+      const m = MOODS[mood] || MOODS.happy;
+      const avatar = document.getElementById("kellyAvatar");
+      if (!avatar) return;
+      const current = avatar.getAttribute("data-mood");
+      avatar.textContent = m.emoji;
+      avatar.setAttribute("data-mood", mood);
+      avatar.setAttribute("aria-label", "Kelly " + m.label);
+      if (current !== mood) {
+        avatar.classList.remove("mood-switch");
+        void avatar.offsetWidth;
+        avatar.classList.add("mood-switch");
+      }
+    }
+
+    function withMood(mood, text) {
+      const m = MOODS[mood] || MOODS.happy;
+      // Reemplaza un emoji inicial de tema si existiera, y asegura máximo 1 emoji al inicio
+      const clean = String(text).replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F#*0-9\s]+/u, "").trim();
+      return m.emoji + " " + clean;
+    }
+
+    function detectProblem(text) {
+      const t = (text || "").toLowerCase();
+      return /(perd(iendo|er|í|i)|pocos clientes|sin clientes|no me llaman|no llaman|se me cruzan|cruzan las citas|citas cruzadas|desorden|confus|no doy abasto|cancelan|olvidan|no me encuentran|reclamo|queja|problema|dificultad|mala reseña|malas reseñas)/i.test(t);
+    }
+
+    // ===========================
     // ESTADO
     // ===========================
     const state = {
@@ -620,7 +663,8 @@
       });
 
       setupReveal();
-      addMessage("kelly", "Hola, soy Kelly. Cuando estés listo, presiona <strong>“Contarle mi idea a Kelly”</strong> o escribe tu nombre para comenzar.");
+      setKellyMood("happy");
+      addMessage("kelly", withMood("happy", "Hola, soy Kelly. Cuando estés listo, presiona <strong>“Contarle mi idea a Kelly”</strong> o escribe tu nombre para comenzar."));
       updateProgress();
     }
 
@@ -686,12 +730,23 @@
     // ===========================
     // FLUJO DEL CHAT
     // ===========================
+    function moodForQuestion(q, isCorrection) {
+      if (isCorrection) return "thinking";
+      if (!q) return "happy";
+      if (q.id === "nombre" || q.id === "negocio" || q.id === "tipo" || q.id === "plazo") return "happy";
+      // Cuando el cliente cuenta su idea (necesidad, objetivo, detalle)
+      if (q.id === "necesidad" || q.id === "objetivo" || q.id === "detalle") return "excited";
+      return "happy";
+    }
+
     function askCurrentQuestion(isCorrection) {
       const qs = currentQuestions();
       if (state.step >= qs.length) { finishChat(); return; }
       const q = qs[state.step];
       const prefix = isCorrection ? "Claro, podemos ajustar esta respuesta. " : "";
-      const text = prefix + q.text;
+      const mood = moodForQuestion(q, isCorrection);
+      const text = withMood(mood, prefix + q.text);
+      setKellyMood(mood);
       const textEl = addMessage("kelly", "");
       const runId = state.runId;
       typeWriterHTML(textEl, text, 16, () => {
@@ -739,7 +794,7 @@
         detalle: `${nombre}¿qué sería lo más importante para empezar en ${negocio}? Un pequeño detalle me ayuda a entender mejor tu prioridad.`,
         plazo: `${nombre}¿tienes en mente un plazo aproximado? Puede ser algo general, como "en unas semanas" o "aún lo estoy evaluando".`
       };
-      return map[q.id] || `${nombre}¿me das un poco más de detalle para entenderte mejor?`;
+      return withMood("thinking", map[q.id] || `${nombre}¿me das un poco más de detalle para entenderte mejor?`);
     }
 
     function handleSend() {
@@ -756,6 +811,7 @@
         addMessage("user", escapeHTML(value));
         userInput.value = "";
         quickReplies.innerHTML = "";
+        setKellyMood("thinking");
         const textEl = addMessage("kelly", "");
         typeWriterHTML(textEl, gentleClarification(q), 16, () => {
           renderQuickReplies(q.quickReplies || []);
@@ -783,8 +839,11 @@
       setTimeout(() => {
         if (runId !== state.runId) return;
         if (state.step < currentQuestions().length) {
-          const bridge = getBridgeMessage(q.id);
+          const hasProblem = detectProblem(value) && (q.id === "necesidad" || q.id === "objetivo" || q.id === "detalle");
+          const bridge = hasProblem ? withMood("supportive", supportiveBridge(value)) : withMood("happy", getBridgeMessage(q.id));
+          const bridgeMood = hasProblem ? "supportive" : "happy";
           if (bridge) {
+            setKellyMood(bridgeMood);
             const bridgeEl = addMessage("kelly", "");
             typeWriterHTML(bridgeEl, bridge, 14, () => { if (runId !== state.runId) return; setTimeout(() => { if (runId !== state.runId) return; askCurrentQuestion(); }, 300); });
           } else {
@@ -804,10 +863,27 @@
         negocio: `Perfecto, ${negocio} es un buen punto de partida.`,
         tipo: `Gracias por contármelo. Eso me ayuda a orientarte mejor para ${negocio}.`,
         necesidad: `Entendido, ${nombre}. Ya tengo una idea más clara de lo que ${negocio} necesita.`,
-        objetivo: "Ese objetivo tiene mucho sentido para tu negocio.",
-        detalle: `Muy útil. Ese detalle me ayuda a pensar en algo que realmente le sirva a ${negocio}.`
+        objetivo: "Gracias por compartirlo. Ese objetivo tiene mucho sentido para tu negocio.",
+        detalle: `Gracias por el detalle. Eso me ayuda a pensar en algo que realmente le sirva a ${negocio}.`
       };
       return bridges[id] || "";
+    }
+
+    function supportiveBridge(answerText) {
+      const nombre = state.answers.nombre || "";
+      const negocio = state.answers.negocio || "tu negocio";
+      const t = (answerText || "").toLowerCase();
+      const prefix = nombre ? `${nombre}, ` : "";
+      if (t.match(/perd(iendo|er|í|i).*(cliente|venta|cita|reserva)|sin clientes|pocos clientes|no me llaman|no llaman/)) {
+        return `${prefix}entiendo lo frustrante que se siente cuando no llegan los clientes que esperas. Podemos crear una presencia clara en internet para que más personas te encuentren y te contacten con confianza.`;
+      }
+      if (t.match(/cruzan|citas cruzadas|se me cruzan|agenda|desorden|confus/)) {
+        return `${prefix}entiendo lo pesado que es llevar todo en orden cuando se cruzan las citas o los mensajes. Con una automatización sencilla podemos organizar mejor esas solicitudes y quitarte carga del día a día.`;
+      }
+      if (t.match(/no doy abasto|tarde|demor|responder|respuestas/)) {
+        return `${prefix}entiendo lo agotador que es no dar abasto con tantas consultas. Una automatización puede ayudarte a responder más rápido y dejarte tiempo para lo importante de ${negocio}.`;
+      }
+      return `${prefix}entiendo que esa situación puede ser difícil. Vamos a buscar una solución clara y práctica para que ${negocio} funcione con más tranquilidad.`;
     }
 
     function detectProfile(tipo) {
@@ -1058,7 +1134,8 @@
       quickReplies.innerHTML = "";
 
       const nombre = state.answers.nombre || "";
-      const finalText = `Listo, ${nombre}. Ya tengo lo que necesito para entender tu idea. Preparé una recomendación y el resumen para que lo revises con calma antes de enviarlo por WhatsApp.`;
+      setKellyMood("excited");
+      const finalText = withMood("excited", `Listo, ${nombre}. Ya tengo lo que necesito para entender tu idea. Preparé una recomendación y el resumen para que lo revises con calma antes de enviarlo por WhatsApp.`);
       const textEl = addMessage("kelly", "");
       typeWriterHTML(textEl, finalText, 16, () => { showSummary(); });
     }
