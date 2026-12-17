@@ -1,0 +1,865 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kelly te ayuda a definir tu página web o automatización y enviarme tu idea por WhatsApp." />
+  <title>Kelly | Tu idea web, lista para despegar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf7f2;
+      --bg-warm: #f6efe7;
+      --ink: #1f2a2e;
+      --muted: #5f6c72;
+      --teal: #1f7a6e;
+      --teal-dark: #165e56;
+      --coral: #ff7a66;
+      --yellow: #ffd88a;
+      --mint: #dcefe8;
+      --card: #ffffff;
+      --line: #e7ddd2;
+      --shadow: 0 12px 30px rgba(31, 42, 46, 0.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .bg-shapes { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .shape { position: absolute; border-radius: 999px; filter: blur(2px); opacity: 0.7; animation: float 10s ease-in-out infinite; }
+    .shape.s1 { width: 280px; height: 280px; background: #f9dccf; top: -60px; right: -40px; }
+    .shape.s2 { width: 220px; height: 220px; background: #dcefe8; bottom: 10%; left: -60px; animation-delay: 1.5s; }
+    .shape.s3 { width: 140px; height: 140px; background: #ffeab8; top: 35%; right: 8%; animation-delay: 3s; }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-18px) rotate(4deg);} }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { padding: 20px 0; position: sticky; top: 0; background: rgba(251,247,242,0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 20; border-bottom: 1px solid rgba(231,221,210,0.6); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+    .brand-mark { width: 38px; height: 38px; background: var(--teal); color: #fff; border-radius: 12px; display: grid; place-items: center; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; transform: rotate(-6deg); box-shadow: 0 6px 14px rgba(31,122,110,0.25); }
+    .nav-pill { font-size: 0.9rem; color: var(--teal-dark); background: #e8f3f0; padding: 10px 16px; border-radius: 999px; font-weight: 500; }
+    .hero { padding: 52px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 18px; letter-spacing: 0.02em; }
+    .eyebrow-dot { width: 10px; height: 10px; background: var(--coral); border-radius: 50%; box-shadow: 0 0 0 6px rgba(255,122,102,0.15); }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.1rem); max-width: 700px; margin-bottom: 20px; }
+    .hero h1 .highlight { color: var(--teal); position: relative; display: inline-block; }
+    .hero h1 .highlight::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0.12em; height: 0.38em; background: #fde2a8; z-index: -1; border-radius: 4px; }
+    .hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 28px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 700; font-family: inherit; cursor: pointer; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 10px 24px rgba(31,122,110,0.25); }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid #d8cdc0; padding: 14px 22px; }
+    .btn-secondary:hover { background: #fff; }
+    .hero-note { margin-top: 22px; font-size: 0.92rem; color: #6b777c; display: flex; align-items: flex-start; gap: 10px; max-width: 520px; }
+    .hero-note svg { flex-shrink: 0; margin-top: 2px; }
+    .hero-visual { position: relative; padding: 20px; }
+    .kelly-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); position: relative; transform: rotate(1.5deg); transition: transform 0.3s ease; }
+    .kelly-card:hover { transform: rotate(0deg) translateY(-4px); }
+    .kelly-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .kelly-avatar { width: 56px; height: 56px; background: linear-gradient(135deg, #fce3d8, #f7c9ba); border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; flex-shrink: 0; }
+    .kelly-card-top .name { font-weight: 700; font-size: 1.05rem; margin: 0; }
+    .kelly-card-top .role { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .status { margin-left: auto; font-size: 0.78rem; font-weight: 700; color: #2e8b6e; background: #eaf6f1; padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .status::before { content: ""; width: 7px; height: 7px; background: #4fba93; border-radius: 50%; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(79,186,147,0.6);} 70%{box-shadow:0 0 0 8px rgba(79,186,147,0);} 100%{box-shadow:0 0 0 0 rgba(79,186,147,0);} }
+    .kelly-message { background: #f7f8f6; border: 1px solid #edf0ec; border-radius: 18px 18px 18px 6px; padding: 18px 20px; font-size: 1.02rem; color: #364145; min-height: 92px; line-height: 1.7; }
+    .typing-cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--teal); margin-left: 2px; vertical-align: text-bottom; animation: blink 0.8s infinite; }
+    @keyframes blink { 0%,50%{opacity:1;} 51%,100%{opacity:0;} }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .mini-pill { font-size: 0.8rem; padding: 8px 12px; background: #fbf7f2; border: 1px solid #efe6da; border-radius: 999px; color: #5f6c72; }
+    .float-note { position: absolute; background: #fff7d6; border: 1px solid #f0e2a8; padding: 12px 16px; border-radius: 14px; font-size: 0.85rem; font-weight: 500; color: #6a5a2a; box-shadow: 0 8px 20px rgba(31,42,46,0.06); transform: rotate(-4deg); bottom: -10px; left: -10px; max-width: 200px; }
+    .section { padding: 44px 0; }
+    .section-header { margin-bottom: 28px; }
+    .section-tag { display: inline-block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 10px; }
+    .section-header h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 12px; }
+    .section-header p { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0; }
+    .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+    .panel-header { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fdfbf9; }
+    .panel-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; }
+    .panel-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+    .panel-dot.teal { background: #7fbfae; }
+    .panel-sub { font-size: 0.8rem; color: var(--muted); }
+    .chat-body { padding: 22px; min-height: 420px; display: flex; flex-direction: column; }
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .progress-bar { height: 8px; background: #efe8df; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7fc5b2, var(--teal)); border-radius: 999px; transition: width 0.4s ease; }
+    .chat-messages { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; min-height: 240px; }
+    .msg { max-width: 92%; padding: 14px 16px; border-radius: 18px; font-size: 0.96rem; line-height: 1.65; animation: msgIn 0.25s ease; }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .msg.kelly { align-self: flex-start; background: #f4f8f6; border: 1px solid #e6efeb; color: #314044; border-bottom-left-radius: 6px; }
+    .msg.user { align-self: flex-end; background: #1f7a6e; color: #fff; border-bottom-right-radius: 6px; }
+    .msg .msg-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; opacity: 0.75; }
+    .chat-input-area { margin-top: auto; }
+    .quick-replies { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip { padding: 10px 14px; border-radius: 999px; border: 1px solid #dbe7e2; background: #f7fbf9; color: #2f5f57; font-size: 0.86rem; font-family: inherit; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+    .chip:hover { background: #e9f4f0; border-color: #b9d6cc; transform: translateY(-1px); }
+    .input-row { display: flex; gap: 10px; }
+    .chat-input { flex: 1; min-width: 0; padding: 15px 16px; border-radius: 14px; border: 1.5px solid #ddd3c8; font-size: 1rem; font-family: inherit; color: var(--ink); background: #fff; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .chat-input:focus { border-color: #9bcabb; box-shadow: 0 0 0 4px rgba(31,122,110,0.08); }
+    .chat-input::placeholder { color: #9aa5a9; }
+    .send-btn { padding: 14px 20px; border-radius: 14px; border: none; background: var(--teal); color: #fff; font-weight: 700; font-family: inherit; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.2s; white-space: nowrap; }
+    .send-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .input-hint { margin-top: 10px; font-size: 0.78rem; color: #7a868a; }
+    .sketch-body { padding: 22px; background: linear-gradient(180deg, #fbfaf8 0%, #f6f3ee 100%); min-height: 420px; }
+    .sketch-browser { background: #fff; border: 1px solid #ddd5ca; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(31,42,46,0.08); min-height: 430px; transition: all 0.3s ease; }
+    .browser-bar { padding: 12px 14px; background: #f3efea; border-bottom: 1px solid #e5ddd2; display: flex; align-items: center; gap: 10px; }
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dots span { width: 10px; height: 10px; border-radius: 50%; background: #e2cfc4; }
+    .browser-dots span:nth-child(1) { background: #f2b8aa; }
+    .browser-dots span:nth-child(2) { background: #f2dea8; }
+    .browser-dots span:nth-child(3) { background: #b9dccd; }
+    .browser-url { flex: 1; background: #fff; border: 1px solid #e8e0d6; border-radius: 8px; padding: 7px 12px; font-size: 0.75rem; color: #7a868a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sketch-nav { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0ebe5; gap: 10px; }
+    .sketch-logo { font-weight: 700; font-size: 0.95rem; color: #2f4441; display: flex; align-items: center; gap: 8px; }
+    .sketch-logo-icon { width: 24px; height: 24px; background: #dcefe8; border-radius: 7px; display: grid; place-items: center; font-size: 0.7rem; color: var(--teal); font-weight: 700; }
+    .sketch-nav-btn { font-size: 0.65rem; padding: 7px 10px; background: #eef6f3; color: var(--teal-dark); border-radius: 999px; font-weight: 700; }
+    .sketch-hero { padding: 28px 20px; background: linear-gradient(180deg, #f4faf8 0%, #ffffff 100%); text-align: center; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .sketch-business-type { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #7a9a91; margin-bottom: 10px; min-height: 1em; }
+    .sketch-heading { font-family: "Fraunces", Georgia, serif; font-size: 1.45rem; line-height: 1.2; color: #2a3a38; margin: 0 0 10px; max-width: 320px; transition: all 0.3s ease; }
+    .sketch-sub { font-size: 0.78rem; color: #6f7c80; margin: 0 0 16px; max-width: 300px; min-height: 2.4em; line-height: 1.6; }
+    .sketch-cta { display: inline-block; padding: 10px 18px; background: var(--teal); color: #fff; font-size: 0.72rem; font-weight: 700; border-radius: 10px; }
+    .sketch-sections { padding: 16px 18px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .sketch-block { background: #f8f8f6; border: 1px solid #eeebe6; border-radius: 12px; padding: 14px 10px; text-align: center; min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: all 0.35s ease; }
+    .sketch-block.active { background: #f1f9f6; border-color: #cfe3da; transform: translateY(-2px); }
+    .sketch-block-icon { font-size: 1.1rem; line-height: 1; }
+    .sketch-block-label { font-size: 0.64rem; font-weight: 600; color: #617074; line-height: 1.3; }
+    .sketch-goal { margin: 0 18px 18px; padding: 12px 14px; background: #fffaf0; border: 1px dashed #ecdcae; border-radius: 12px; font-size: 0.74rem; color: #6a5f3a; min-height: 44px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+    .sketch-goal strong { color: #5a4d22; }
+    .sketch-update { animation: sketchPop 0.45s ease; }
+    @keyframes sketchPop { 0% { transform: scale(0.98); opacity: 0.6; } 60% { transform: scale(1.01); } 100% { transform: scale(1); opacity: 1; } }
+    .summary-card { margin-top: 22px; padding: 22px; background: #f6fbf9; border: 1px solid #d7e8e1; border-radius: 20px; display: none; }
+    .summary-card.show { display: block; animation: msgIn 0.3s ease; }
+    .summary-card h3 { font-size: 1.3rem; margin-bottom: 6px; color: #23423d; }
+    .summary-card p { margin: 0 0 16px; color: #5e6e6a; font-size: 0.92rem; }
+    .summary-list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
+    .summary-list li { background: #fff; border: 1px solid #e3ece8; border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.5; }
+    .summary-list .label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6a8a80; margin-bottom: 4px; }
+    .wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px 20px; background: #25a86a; color: #fff !important; text-decoration: none; border-radius: 14px; font-weight: 700; font-size: 1rem; box-shadow: 0 10px 24px rgba(37,168,106,0.22); transition: transform 0.2s, background 0.2s; }
+    .wa-btn:hover { background: #1e915a; transform: translateY(-2px); }
+    .summary-note { margin-top: 14px; font-size: 0.8rem; color: #6e7d79; line-height: 1.6; }
+    .restart-btn { margin-top: 12px; background: none; border: none; color: var(--teal); font-weight: 600; font-family: inherit; font-size: 0.88rem; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .trust-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 6px 18px rgba(31,42,46,0.04); }
+    .trust-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 16px; background: #f3f8f6; }
+    .trust-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .trust-card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+    .trust-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
+    .data-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 14px; background: #f7faf8; border: 1px solid #e3ece8; border-radius: 12px; font-size: 0.82rem; color: #4f6660; font-weight: 500; }
+    .footer { padding: 30px 0 50px; color: #6e7a7e; font-size: 0.88rem; }
+    .footer-inner { border-top: 1px solid var(--line); padding-top: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer a { color: var(--teal); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 980px) {
+      .hero-grid, .workspace { grid-template-columns: 1fr; }
+      .hero-visual { padding: 0; margin-top: 10px; }
+      .kelly-card { transform: rotate(0deg); }
+      .float-note { position: static; margin-top: 14px; transform: rotate(-2deg); max-width: 100%; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .sketch-browser { min-height: auto; }
+      .span-2 { grid-column: span 1 !important; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(1160px, calc(100% - 32px)); }
+      .hero { padding-top: 34px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-lead { font-size: 1.05rem; }
+      .nav-pill { display: none; }
+      .chat-body, .sketch-body { padding: 16px; }
+      .panel-header { padding: 16px; }
+      .input-row { flex-direction: column; }
+      .send-btn { width: 100%; }
+      .sketch-sections { grid-template-columns: 1fr; }
+      .sketch-block { min-height: 64px; flex-direction: row; justify-content: flex-start; padding: 12px 14px; text-align: left; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .status span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Kelly inicio">
+        <span class="brand-mark">K</span>
+        <span>Kelly</span>
+      </a>
+      <div class="nav-pill">Web + automatización para negocios en <span id="cityNav">tu ciudad</span></div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Tu idea, explicada sin palabras técnicas</p>
+          <h1>Haz que tu negocio se vea <span class="highlight">profesional</span> en internet.</h1>
+          <p class="hero-lead">
+            Soy Kelly, tu asistente para dar el primer paso. Cuéntame qué necesitas y te ayudo a convertirlo en un mensaje claro para enviarlo por WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="startBtn" type="button">
+              Contarle mi idea a Kelly
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="btn btn-secondary" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+          <p class="hero-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z" stroke="#5f8f7f" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="#5f8f7f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Sin formularios complicados. Tus respuestas se quedan en tu navegador hasta que tú decidas enviarlas por WhatsApp.</span>
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="kelly-card">
+            <div class="kelly-card-top">
+              <div class="kelly-avatar" aria-hidden="true">✨</div>
+              <div>
+                <p class="name">Kelly</p>
+                <p class="role">Asistente de proyectos web</p>
+              </div>
+              <div class="status"><span>en línea</span></div>
+            </div>
+            <div class="kelly-message" aria-live="polite">
+              <span id="heroTypewriter"></span><span class="typing-cursor" id="heroCursor"></span>
+            </div>
+            <div class="mini-pills">
+              <span class="mini-pill">🌐 Páginas web</span>
+              <span class="mini-pill">⚡ Automatizaciones</span>
+              <span class="mini-pill">💬 Por WhatsApp</span>
+            </div>
+          </div>
+          <div class="float-note">💡 No necesitas saber de tecnología. Yo te guío.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="empezar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Construyamos tu idea</span>
+          <h2>Cuéntame lo que necesitas</h2>
+          <p>Responde una pregunta a la vez. Mientras hablamos, verás un boceto en vivo de cómo podría verse tu proyecto.</p>
+        </div>
+
+        <div class="workspace">
+          <div class="panel reveal">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="panel-dot"></span>
+                Chat con Kelly
+              </div>
+              <div class="panel-sub" id="stepCounter">Paso 0 de 6</div>
+            </div>
+            <div class="chat-body">
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Progreso</span>
+                  <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar" aria-hidden="true">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversación con Kelly"></div>
+
+              <div class="chat-input-area" id="chatInputArea">
+                <div class="quick-replies" id="quickReplies"></div>
+                <div class="input-row">
+                  <input type="text" id="userInput" class="chat-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off" maxlength="180" />
+                  <button type="button" class="send-btn" id="sendBtn">Enviar</button>
+                </div>
+                <p class="input-hint">Presiona Enter para enviar. Puedes usar tus propias palabras.</p>
+              </div>
+
+              <div class="summary-card" id="summaryCard">
+                <h3>Tu idea está lista ✨</h3>
+                <p>Este es el resumen de lo que me contaste. Si todo se ve bien, envíalo por WhatsApp con un clic.</p>
+                <ul class="summary-list" id="summaryList"></ul>
+                <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 16.2c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.43c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.43 5.83c0 4.55-3.7 8.25-8.25 8.25zm4.52-6.18c-.25-.12-1.47-.72-1.7-.81-.22-.08-.39-.12-.55.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+                  Enviar mi idea por WhatsApp
+                </a>
+                <p class="summary-note">Al hacer clic se abrirá WhatsApp con el mensaje listo. Tú decides si lo envías.</p>
+                <button type="button" class="restart-btn" id="restartBtn">Volver a empezar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="panel-dot teal"></span>
+                Boceto en vivo
+              </div>
+              <div class="panel-sub">Así podría empezar tu idea</div>
+            </div>
+            <div class="sketch-body">
+              <div class="sketch-browser">
+                <div class="browser-bar">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url" id="sketchUrl">www.tunegocio.com</div>
+                </div>
+                <div class="sketch-page" id="sketchPage">
+                  <div class="sketch-nav">
+                    <div class="sketch-logo">
+                      <span class="sketch-logo-icon" id="sketchIcon">✦</span>
+                      <span id="sketchBusinessName">Tu negocio</span>
+                    </div>
+                    <div class="sketch-nav-btn">Contacto</div>
+                  </div>
+                  <div class="sketch-hero">
+                    <div class="sketch-business-type" id="sketchType">Tu tipo de negocio</div>
+                    <h3 class="sketch-heading" id="sketchHeading">Un espacio digital para tu negocio</h3>
+                    <p class="sketch-sub" id="sketchSub">Aquí aparecerá una vista simple de tu proyecto a medida que respondas.</p>
+                    <span class="sketch-cta" id="sketchCta">Quiero más información</span>
+                  </div>
+                  <div class="sketch-sections">
+                    <div class="sketch-block" id="block1">
+                      <div class="sketch-block-icon">🌐</div>
+                      <div class="sketch-block-label">Tu página web</div>
+                    </div>
+                    <div class="sketch-block" id="block2">
+                      <div class="sketch-block-icon">💬</div>
+                      <div class="sketch-block-label">Contacto fácil</div>
+                    </div>
+                    <div class="sketch-block" id="block3">
+                      <div class="sketch-block-icon">⚡</div>
+                      <div class="sketch-block-label">Tareas automáticas</div>
+                    </div>
+                  </div>
+                  <div class="sketch-goal" id="sketchGoal">
+                    <span>🎯</span>
+                    <span><strong>Objetivo:</strong> <span id="sketchGoalText">lo definiremos juntos.</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Claro y sin enredos</span>
+          <h2>¿Cómo trabajaría contigo?</h2>
+          <p>Sin tecnicismos ni promesas infladas. Solo un proceso simple para entender tu idea y convertirla en algo útil.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card reveal">
+            <div class="trust-icon">1️⃣</div>
+            <h3>Escucho tu idea</h3>
+            <p>Me cuentas qué hace tu negocio y qué necesitas. No hace falta que sepas de tecnología; con tus palabras es suficiente.</p>
+          </div>
+          <div class="trust-card reveal">
+            <div class="trust-icon">2️⃣</div>
+            <h3>Te propongo algo claro</h3>
+            <p>Con base en lo que me compartas, te explico una solución sencilla y los pasos a seguir, para que sepas qué esperar antes de empezar.</p>
+          </div>
+          <div class="trust-card reveal">
+            <div class="trust-icon">3️⃣</div>
+            <h3>Lo construimos juntos</h3>
+            <p>Desarrollamos tu página o automatización y la revisamos contigo. La idea es que el resultado se sienta tuyo y sea fácil de usar.</p>
+          </div>
+        </div>
+
+        <div class="trust-grid" style="margin-top: 20px;">
+          <div class="trust-card reveal">
+            <div class="trust-icon">🔒</div>
+            <h3>Qué pasa con tus datos</h3>
+            <p>Lo que escribes en esta página se queda en tu navegador. Esta página no tiene base de datos ni formulario oculto. La información solo se comparte si tú presionas el botón de WhatsApp.</p>
+            <div class="data-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z" stroke="#4f7a6b" stroke-width="1.6"/><path d="m9 12 2 2 4-5" stroke="#4f7a6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Tú controlas cuándo se envía
+            </div>
+          </div>
+          <div class="trust-card reveal span-2" style="grid-column: span 2;">
+            <div class="trust-icon">🧰</div>
+            <h3>Lo que puedo ayudarte a crear</h3>
+            <p style="margin-bottom: 12px;">Cada negocio es distinto. Algunos proyectos pueden incluir:</p>
+            <ul>
+              <li>Una página web para que te encuentren y te contacten.</li>
+              <li>Automatizaciones para ahorrar tiempo en tareas repetitivas.</li>
+              <li>Conexiones simples (por ejemplo, mensajes o correos) más adelante, cuando realmente las necesites.</li>
+            </ul>
+            <p style="margin-top: 12px; font-size: 0.85rem; color: #7a868a;">Nota: CRM, correos y analítica se pueden integrar después; en esta primera versión nos enfocamos en entender tu necesidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Kelly</strong> · Ayudando a negocios de <span id="cityFooter">tu ciudad</span> a dar su primer paso digital.</div>
+      <div>Hecho con claridad, sin tecnicismos.</div>
+    </div>
+  </footer>
+  <script>
+    // ===========================
+    // CONFIGURACIÓN
+    // ===========================
+    const WHATSAPP_NUMBER = "573138853567"; // Número en formato internacional (Colombia)
+    const CITY = "Colombia"; // Cambia esto por tu ciudad, por ejemplo: "Bogotá"
+
+    // ===========================
+    // DATOS DEL CHAT
+    // ===========================
+    const questions = [
+      { id: "nombre",   text: "¡Hola! Soy Kelly 😊 ¿Cómo te llamas?", placeholder: "Tu nombre...", quickReplies: [] },
+      { id: "negocio",  text: "Mucho gusto, {nombre}. ¿Cómo se llama tu negocio?", placeholder: "Nombre de tu negocio...", quickReplies: [] },
+      { id: "tipo",     text: "Genial. ¿Qué tipo de negocio es {negocio}?", placeholder: "Ej: restaurante, estética, taller...", quickReplies: ["Restaurante / comida", "Tienda / ventas", "Servicios", "Salud / belleza", "Otro"] },
+      { id: "necesidad",text: "¿Qué necesitas para {negocio}? Puede ser una página web, una automatización o ambas.", placeholder: "Ej: una página para que me contacten...", quickReplies: ["Una página web", "Automatizar tareas", "Página web + automatización", "No estoy seguro/a"] },
+      { id: "objetivo", text: "¿Qué te gustaría lograr con esto? Piensa en el cambio que ayudaría a tu negocio.", placeholder: "Ej: que más personas me contacten...", quickReplies: ["Recibir más clientes", "Que me contacten fácil", "Ahorrar tiempo", "Verse más profesional"] },
+      { id: "plazo",    text: "Por último, ¿para cuándo te gustaría tenerlo listo?", placeholder: "Ej: lo antes posible, en un mes...", quickReplies: ["Lo antes posible", "En 2 a 4 semanas", "En 1 a 2 meses", "Solo estoy explorando"] }
+    ];
+
+    const state = {
+      step: 0,
+      answers: { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", plazo: "" },
+      started: false,
+      finished: false,
+      typing: false
+    };
+
+    // ===========================
+    // ELEMENTOS
+    // ===========================
+    const chatMessages = document.getElementById("chatMessages");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const quickReplies = document.getElementById("quickReplies");
+    const progressFill = document.getElementById("progressFill");
+    const progressPercent = document.getElementById("progressPercent");
+    const stepCounter = document.getElementById("stepCounter");
+    const summaryCard = document.getElementById("summaryCard");
+    const summaryList = document.getElementById("summaryList");
+    const waBtn = document.getElementById("waBtn");
+    const chatInputArea = document.getElementById("chatInputArea");
+    const startBtn = document.getElementById("startBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    // Sketch
+    const sketchBusinessName = document.getElementById("sketchBusinessName");
+    const sketchType = document.getElementById("sketchType");
+    const sketchHeading = document.getElementById("sketchHeading");
+    const sketchSub = document.getElementById("sketchSub");
+    const sketchCta = document.getElementById("sketchCta");
+    const sketchUrl = document.getElementById("sketchUrl");
+    const sketchIcon = document.getElementById("sketchIcon");
+    const block1 = document.getElementById("block1");
+    const block2 = document.getElementById("block2");
+    const block3 = document.getElementById("block3");
+
+    function init() {
+      document.getElementById("cityNav").textContent = CITY;
+      document.getElementById("cityFooter").textContent = CITY;
+
+      typeWriter(document.getElementById("heroTypewriter"),
+        "Hola, soy Kelly. Cuéntame sobre tu negocio y lo que necesitas. En pocos minutos tendrás un mensaje claro para enviarme por WhatsApp.",
+        26
+      );
+
+      startBtn.addEventListener("click", () => {
+        document.getElementById("empezar").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (!state.started) {
+          state.started = true;
+          setTimeout(() => askCurrentQuestion(), 450);
+        } else {
+          userInput.focus();
+        }
+      });
+
+      sendBtn.addEventListener("click", handleSend);
+      userInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); handleSend(); }
+      });
+      restartBtn.addEventListener("click", restartChat);
+
+      setupReveal();
+      addMessage("kelly", "Hola 👋 Soy Kelly. Cuando estés listo/a, presiona <strong>“Contarle mi idea a Kelly”</strong> o escribe tu nombre para comenzar.");
+    }
+
+    function typeWriter(element, text, speed, callback) {
+      let i = 0;
+      element.textContent = "";
+      (function tick() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          setTimeout(tick, speed);
+        } else if (callback) { callback(); }
+      })();
+    }
+
+    function typeWriterHTML(container, text, speed, callback) {
+      let i = 0;
+      container.innerHTML = "";
+      const cursor = document.createElement("span");
+      cursor.className = "typing-cursor";
+      const textNode = document.createTextNode("");
+      container.appendChild(textNode);
+      container.appendChild(cursor);
+      state.typing = true;
+      sendBtn.disabled = true;
+      (function tick() {
+        if (i < text.length) {
+          textNode.textContent += text.charAt(i);
+          i++;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          setTimeout(tick, speed);
+        } else {
+          cursor.remove();
+          state.typing = false;
+          sendBtn.disabled = false;
+          if (callback) callback();
+        }
+      })();
+    }
+
+    function addMessage(role, html) {
+      const msg = document.createElement("div");
+      msg.className = "msg " + role;
+      const label = role === "kelly" ? "Kelly" : "Tú";
+      msg.innerHTML = '<span class="msg-label">' + label + '</span><span class="msg-text">' + html + '</span>';
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return msg.querySelector(".msg-text");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function personalize(text) {
+      return text
+        .replace("{nombre}", escapeHTML(state.answers.nombre || ""))
+        .replace("{negocio}", escapeHTML(state.answers.negocio || "tu negocio"));
+    }
+
+    function askCurrentQuestion() {
+      if (state.step >= questions.length) { finishChat(); return; }
+      const q = questions[state.step];
+      const questionText = personalize(q.text);
+      const textEl = addMessage("kelly", "");
+      typeWriterHTML(textEl, questionText, 16, () => {
+        renderQuickReplies(q.quickReplies);
+        userInput.placeholder = q.placeholder;
+        userInput.focus();
+      });
+      updateProgress();
+    }
+
+    function renderQuickReplies(replies) {
+      quickReplies.innerHTML = "";
+      if (!replies || !replies.length) return;
+      replies.forEach(reply => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = reply;
+        btn.addEventListener("click", () => { userInput.value = reply; handleSend(); });
+        quickReplies.appendChild(btn);
+      });
+    }
+
+    function handleSend() {
+      if (state.typing || state.finished) return;
+      const value = userInput.value.trim();
+      if (!value) { userInput.focus(); return; }
+      if (!state.started) state.started = true;
+      if (state.step >= questions.length) return;
+
+      const currentQuestion = questions[state.step];
+      state.answers[currentQuestion.id] = value;
+      addMessage("user", escapeHTML(value));
+      userInput.value = "";
+      quickReplies.innerHTML = "";
+      updateSketch(currentQuestion.id, value);
+
+      state.step++;
+      updateProgress();
+
+      setTimeout(() => {
+        if (state.step < questions.length) {
+          const bridge = getBridgeMessage(currentQuestion.id);
+          if (bridge) {
+            const bridgeEl = addMessage("kelly", "");
+            typeWriterHTML(bridgeEl, bridge, 14, () => { setTimeout(askCurrentQuestion, 350); });
+          } else {
+            askCurrentQuestion();
+          }
+        } else {
+          finishChat();
+        }
+      }, 350);
+    }
+
+    function getBridgeMessage(id) {
+      const bridges = { nombre: "Perfecto.", negocio: "Bonito nombre.", tipo: "Entendido.", necesidad: "Eso me da una buena idea.", objetivo: "Muy buen objetivo." };
+      return bridges[id] || "";
+    }
+
+    function updateProgress() {
+      const total = questions.length;
+      const done = Math.min(state.step, total);
+      const percent = Math.round((done / total) * 100);
+      progressFill.style.width = percent + "%";
+      progressPercent.textContent = percent + "%";
+      stepCounter.textContent = state.finished ? "Completado" : ("Paso " + Math.min(done + 1, total) + " de " + total);
+      if (state.finished) { progressFill.style.width = "100%"; progressPercent.textContent = "100%"; }
+    }
+
+    // ===========================
+    // BOCETO EN VIVO
+    // ===========================
+    function pulseSketch(el) {
+      if (!el) return;
+      el.classList.remove("sketch-update");
+      void el.offsetWidth;
+      el.classList.add("sketch-update");
+    }
+
+    function slugify(text) {
+      return text.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 18) || "tunegocio";
+    }
+
+    function setBlock(el, data) {
+      el.querySelector(".sketch-block-icon").textContent = data.icon;
+      el.querySelector(".sketch-block-label").textContent = data.label;
+      el.classList.toggle("active", !!data.active);
+    }
+
+    function applyTypeSketch(tipo) {
+      const t = tipo.toLowerCase();
+      let cta = "Quiero más información";
+      let b1 = { icon: "🌐", label: "Tu página web", active: true };
+      let b2 = { icon: "💬", label: "Contacto fácil", active: true };
+      let b3 = { icon: "⚡", label: "Tareas automáticas", active: false };
+
+      if (t.includes("restaurante") || t.includes("comida")) {
+        cta = "Ver menú / Reservar";
+        b1 = { icon: "🍽️", label: "Menú o servicios", active: true };
+        b2 = { icon: "📍", label: "Ubicación y horarios", active: true };
+        b3 = { icon: "💬", label: "Reservas por WhatsApp", active: true };
+      } else if (t.includes("tienda") || t.includes("venta")) {
+        cta = "Ver productos";
+        b1 = { icon: "🛍️", label: "Tus productos", active: true };
+        b2 = { icon: "💳", label: "Consultas fáciles", active: true };
+        b3 = { icon: "📦", label: "Pedidos por WhatsApp", active: true };
+      } else if (t.includes("salud") || t.includes("belleza") || t.includes("estética") || t.includes("estetica")) {
+        cta = "Agendar una cita";
+        b1 = { icon: "✨", label: "Tus servicios", active: true };
+        b2 = { icon: "📅", label: "Agenda de citas", active: true };
+        b3 = { icon: "💬", label: "Consultas rápidas", active: true };
+      } else if (t.includes("servicio")) {
+        cta = "Pedir información";
+        b1 = { icon: "🧰", label: "Servicios claros", active: true };
+        b2 = { icon: "⭐", label: "Confianza y claridad", active: true };
+        b3 = { icon: "💬", label: "Contacto directo", active: true };
+      }
+
+      sketchCta.textContent = cta;
+      setBlock(block1, b1); setBlock(block2, b2); setBlock(block3, b3);
+    }
+
+    function applyNeedSketch(necesidad) {
+      const n = necesidad.toLowerCase();
+      let b1, b2, b3;
+      if (n.includes("ambas") || (n.includes("web") && n.includes("automat"))) {
+        b1 = { icon: "🌐", label: "Página web", active: true };
+        b2 = { icon: "💬", label: "Contacto fácil", active: true };
+        b3 = { icon: "⚡", label: "Automatización", active: true };
+        sketchSub.textContent = "Una web que te presente bien y automatizaciones que te ahorren tiempo.";
+      } else if (n.includes("automat")) {
+        b1 = { icon: "⚙️", label: "Proceso automático", active: true };
+        b2 = { icon: "⏱️", label: "Ahorro de tiempo", active: true };
+        b3 = { icon: "📩", label: "Mensajes/respuestas", active: true };
+        sketchSub.textContent = "Menos tareas repetitivas, más tiempo para atender tu negocio.";
+      } else if (n.includes("web") || n.includes("página") || n.includes("pagina")) {
+        b1 = { icon: "🌐", label: "Página web", active: true };
+        b2 = { icon: "📱", label: "Se ve bien en celular", active: true };
+        b3 = { icon: "💬", label: "Botón de WhatsApp", active: true };
+        sketchSub.textContent = "Una página clara para que las personas entiendan tu negocio y te contacten.";
+      } else if (n.includes("no estoy seguro") || n.includes("no se")) {
+        b1 = { icon: "🧭", label: "Claridad primero", active: true };
+        b2 = { icon: "🌐", label: "Opciones web", active: true };
+        b3 = { icon: "⚡", label: "Opciones automáticas", active: true };
+        sketchSub.textContent = "No pasa nada. Podemos definir juntos la mejor opción para tu negocio.";
+      } else {
+        b1 = { icon: "✨", label: "Solución a la medida", active: true };
+        b2 = { icon: "💬", label: "Contacto fácil", active: true };
+        b3 = { icon: "📈", label: "Lista para crecer", active: true };
+        sketchSub.textContent = "Una solución pensada para lo que tu negocio necesita.";
+      }
+      setBlock(block1, b1); setBlock(block2, b2); setBlock(block3, b3);
+      pulseSketch(document.getElementById("sketchPage"));
+    }
+
+    function updateSketch(field, value) {
+      const safe = escapeHTML(value);
+
+      if (field === "nombre") {
+        sketchSub.textContent = "Hola " + value + ". Vamos a dar forma a una idea que conecte con tus clientes.";
+        pulseSketch(sketchSub);
+      }
+      if (field === "negocio") {
+        sketchBusinessName.textContent = value;
+        sketchHeading.textContent = value + ", más cerca de tus clientes";
+        sketchUrl.textContent = "www." + slugify(value) + ".com";
+        sketchIcon.textContent = value.trim().charAt(0).toUpperCase() || "✦";
+        pulseSketch(sketchBusinessName);
+        pulseSketch(sketchHeading);
+      }
+      if (field === "tipo") {
+        sketchType.textContent = value;
+        applyTypeSketch(value);
+        pulseSketch(sketchType);
+      }
+      if (field === "necesidad") {
+        applyNeedSketch(value);
+      }
+      if (field === "objetivo") {
+        const goalText = document.getElementById("sketchGoalText");
+        if (goalText) goalText.textContent = value;
+        sketchSub.textContent = value;
+        pulseSketch(document.getElementById("sketchGoal"));
+      }
+      if (field === "plazo") {
+        sketchCta.textContent = "Hablemos por WhatsApp";
+        const goalEl = document.getElementById("sketchGoal");
+        goalEl.innerHTML = '<span>🎯</span><span><strong>Objetivo:</strong> ' + escapeHTML(state.answers.objetivo || "Definirlo juntos") + '<br><span style="color:#7a7a60; font-size:0.68rem;">Plazo ideal: ' + safe + '</span></span>';
+        pulseSketch(goalEl);
+      }
+    }
+
+    // ===========================
+    // FINAL / RESUMEN
+    // ===========================
+    function finishChat() {
+      state.finished = true;
+      updateProgress();
+      chatInputArea.style.display = "none";
+      quickReplies.innerHTML = "";
+      const finalText = "¡Listo, " + state.answers.nombre + "! Ya tengo lo que necesito para entender tu idea. Revisa el resumen y envíamelo por WhatsApp cuando quieras.";
+      const textEl = addMessage("kelly", "");
+      typeWriterHTML(textEl, finalText, 16, () => { showSummary(); });
+    }
+
+    function buildWhatsAppMessage() {
+      const a = state.answers;
+      return [
+        "Hola, soy " + a.nombre + ".",
+        "Tengo un negocio llamado " + a.negocio + " (" + a.tipo + ").",
+        "",
+        "Lo que necesito: " + a.necesidad + ".",
+        "Mi objetivo: " + a.objetivo + ".",
+        "Plazo ideal: " + a.plazo + ".",
+        "",
+        "Me gustaría recibir más información."
+      ].join("\n");
+    }
+
+    function cleanNumber(num) { return String(num).replace(/[^\d]/g, ""); }
+
+    function showSummary() {
+      const a = state.answers;
+      const items = [
+        { label: "Nombre", value: a.nombre },
+        { label: "Negocio", value: a.negocio },
+        { label: "Tipo de negocio", value: a.tipo },
+        { label: "Qué necesita", value: a.necesidad },
+        { label: "Objetivo", value: a.objetivo },
+        { label: "Plazo", value: a.plazo }
+      ];
+      summaryList.innerHTML = items.map(item =>
+        '<li><span class="label">' + item.label + '</span>' + escapeHTML(item.value) + '</li>'
+      ).join("");
+
+      const message = buildWhatsAppMessage();
+      const waUrl = "https://wa.me/" + encodeURIComponent(cleanNumber(WHATSAPP_NUMBER)) + "?text=" + encodeURIComponent(message);
+      waBtn.href = waUrl;
+
+      summaryCard.classList.add("show");
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function restartChat() {
+      state.step = 0;
+      state.finished = false;
+      state.started = true;
+      state.answers = { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", plazo: "" };
+      chatMessages.innerHTML = "";
+      summaryList.innerHTML = "";
+      summaryCard.classList.remove("show");
+      chatInputArea.style.display = "block";
+      quickReplies.innerHTML = "";
+      userInput.value = "";
+      userInput.placeholder = "Escribe tu respuesta aquí...";
+
+      sketchBusinessName.textContent = "Tu negocio";
+      sketchType.textContent = "Tu tipo de negocio";
+      sketchHeading.textContent = "Un espacio digital para tu negocio";
+      sketchSub.textContent = "Aquí aparecerá una vista simple de tu proyecto a medida que respondas.";
+      sketchCta.textContent = "Quiero más información";
+      sketchUrl.textContent = "www.tunegocio.com";
+      sketchIcon.textContent = "✦";
+      document.getElementById("sketchGoal").innerHTML = '<span>🎯</span><span><strong>Objetivo:</strong> <span id="sketchGoalText">lo definiremos juntos.</span></span>';
+      setBlock(block1, { icon: "🌐", label: "Tu página web", active: false });
+      setBlock(block2, { icon: "💬", label: "Contacto fácil", active: false });
+      setBlock(block3, { icon: "⚡", label: "Tareas automáticas", active: false });
+      [block1, block2, block3].forEach(b => b.classList.remove("active"));
+
+      updateProgress();
+      askCurrentQuestion();
+    }
+
+    function setupReveal() {
+      const elements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      elements.forEach(el => observer.observe(el));
+    }
+
+    init();
+  </script>
+</body>
+</html>
