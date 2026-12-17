@@ -176,6 +176,17 @@
       .sketch-browser { min-height: auto; }
       .span-2 { grid-column: span 1 !important; }
     }
+
+    .input-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .input-actions .input-hint { margin: 0; }
+    .back-btn { background: none; border: none; color: #5f6c72; font-size: 0.82rem; font-family: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .back-btn:hover { color: var(--teal); }
+    .recommendation-box { background: #fff; border: 1px solid #d7e8e1; border-left: 4px solid var(--teal); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+    .recommendation-box .rec-label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6a8a80; margin-bottom: 6px; }
+    .recommendation-box .rec-title { margin: 0 0 8px; font-size: 1.05rem; color: #23423d; font-family: "Fraunces", Georgia, serif; }
+    .recommendation-box .rec-reason { margin: 0; font-size: 0.9rem; color: #556a65; line-height: 1.7; }
+    .summary-actions { display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+    .summary-actions .restart-btn { margin-top: 0; }
     @media (max-width: 640px) {
       .container { width: min(1160px, calc(100% - 32px)); }
       .hero { padding-top: 34px; }
@@ -236,7 +247,7 @@
         <div class="hero-visual">
           <div class="kelly-card">
             <div class="kelly-card-top">
-              <div class="kelly-avatar" aria-hidden="true">✨</div>
+              <div class="kelly-avatar" aria-hidden="true">K</div>
               <div>
                 <p class="name">Kelly</p>
                 <p class="role">Asistente de proyectos web</p>
@@ -252,7 +263,7 @@
               <span class="mini-pill">💬 Por WhatsApp</span>
             </div>
           </div>
-          <div class="float-note">💡 No necesitas saber de tecnología. Yo te guío.</div>
+          <div class="float-note">No necesitas saber de tecnología. Yo te guío paso a paso.</div>
         </div>
       </div>
     </section>
@@ -290,23 +301,30 @@
               <div class="chat-input-area" id="chatInputArea">
                 <div class="quick-replies" id="quickReplies"></div>
                 <div class="input-row">
-                  <input type="text" id="userInput" class="chat-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off" maxlength="180" />
+                  <input type="text" id="userInput" class="chat-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off" maxlength="220" />
                   <button type="button" class="send-btn" id="sendBtn">Enviar</button>
                 </div>
-                <p class="input-hint">Presiona Enter para enviar. Puedes usar tus propias palabras.</p>
+                <div class="input-actions">
+                  <button type="button" class="back-btn" id="backBtn" style="display:none;">← Corregir respuesta anterior</button>
+                  <p class="input-hint">Presiona Enter para enviar. Puedes usar tus propias palabras.</p>
+                </div>
               </div>
 
               <div class="summary-card" id="summaryCard">
-                <h3>Tu idea está lista ✨</h3>
-                <p>Este es el resumen de lo que me contaste. Si todo se ve bien, envíalo por WhatsApp con un clic.</p>
+                <h3>Tu idea está lista</h3>
+                <p>Este es el resumen de lo que me contaste. Si algo no está bien, puedes corregir la última respuesta antes de enviarlo.</p>
+                <div class="recommendation-box" id="recommendationBox"></div>
                 <ul class="summary-list" id="summaryList"></ul>
                 <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 16.2c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.43c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.43 5.83c0 4.55-3.7 8.25-8.25 8.25zm4.52-6.18c-.25-.12-1.47-.72-1.7-.81-.22-.08-.39-.12-.55.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
                   Enviar mi idea por WhatsApp
                 </a>
                 <p class="summary-note">Al hacer clic se abrirá WhatsApp con el mensaje listo. Tú decides si lo envías.</p>
-                <button type="button" class="restart-btn" id="restartBtn">Volver a empezar</button>
-              </div>
+                <div class="summary-actions">
+                  <button type="button" class="back-btn" id="backFromSummaryBtn">← Corregir última respuesta</button>
+                  <button type="button" class="restart-btn" id="restartBtn">Volver a empezar</button>
+                </div>
+              </div>              </div>
             </div>
           </div>
 
@@ -430,24 +448,98 @@
     const CITY = "Colombia"; // Cambia esto por tu ciudad, por ejemplo: "Bogotá"
 
     // ===========================
-    // DATOS DEL CHAT
+    // ESTADO
     // ===========================
-    const questions = [
-      { id: "nombre",   text: "¡Hola! Soy Kelly 😊 ¿Cómo te llamas?", placeholder: "Tu nombre...", quickReplies: [] },
-      { id: "negocio",  text: "Mucho gusto, {nombre}. ¿Cómo se llama tu negocio?", placeholder: "Nombre de tu negocio...", quickReplies: [] },
-      { id: "tipo",     text: "Genial. ¿Qué tipo de negocio es {negocio}?", placeholder: "Ej: restaurante, estética, taller...", quickReplies: ["Restaurante / comida", "Tienda / ventas", "Servicios", "Salud / belleza", "Otro"] },
-      { id: "necesidad",text: "¿Qué necesitas para {negocio}? Puede ser una página web, una automatización o ambas.", placeholder: "Ej: una página para que me contacten...", quickReplies: ["Una página web", "Automatizar tareas", "Página web + automatización", "No estoy seguro/a"] },
-      { id: "objetivo", text: "¿Qué te gustaría lograr con esto? Piensa en el cambio que ayudaría a tu negocio.", placeholder: "Ej: que más personas me contacten...", quickReplies: ["Recibir más clientes", "Que me contacten fácil", "Ahorrar tiempo", "Verse más profesional"] },
-      { id: "plazo",    text: "Por último, ¿para cuándo te gustaría tenerlo listo?", placeholder: "Ej: lo antes posible, en un mes...", quickReplies: ["Lo antes posible", "En 2 a 4 semanas", "En 1 a 2 meses", "Solo estoy explorando"] }
-    ];
-
     const state = {
       step: 0,
-      answers: { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", plazo: "" },
+      answers: { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", detalle: "", plazo: "" },
       started: false,
       finished: false,
-      typing: false
+      typing: false,
+      profile: "otro",
+      runId: 0
     };
+
+    // Las preguntas se adaptan según el tipo de negocio.
+    function getQuestions() {
+      const t = state.profile; // restaurante | tienda | taller | belleza | otro
+      const negocio = state.answers.negocio || "tu negocio";
+      const nombre = state.answers.nombre || "";
+
+      const necesidadMap = {
+        restaurante: {
+          text: `Gracias, ${nombre}. Para ${negocio}, ¿qué te ayudaría más en este momento?`,
+          placeholder: "Ej: mostrar el menú y recibir reservas por WhatsApp...",
+          quickReplies: ["Página con menú y reservas", "Recibir pedidos por WhatsApp", "Automatizar reservas o mensajes", "No estoy seguro/a"]
+        },
+        tienda: {
+          text: `Gracias, ${nombre}. Para ${negocio}, ¿qué te ayudaría más en este momento?`,
+          placeholder: "Ej: mostrar productos y que me escriban por WhatsApp...",
+          quickReplies: ["Página para mostrar productos", "Recibir pedidos por WhatsApp", "Automatizar respuestas a clientes", "No estoy seguro/a"]
+        },
+        taller: {
+          text: `Gracias, ${nombre}. Para ${negocio}, ¿qué te ayudaría más en este momento?`,
+          placeholder: "Ej: mostrar mis servicios y recibir cotizaciones...",
+          quickReplies: ["Página para mostrar servicios", "Recibir cotizaciones por WhatsApp", "Automatizar citas o recordatorios", "No estoy seguro/a"]
+        },
+        belleza: {
+          text: `Gracias, ${nombre}. Para ${negocio}, ¿qué te ayudaría más en este momento?`,
+          placeholder: "Ej: mostrar servicios y que agenden citas...",
+          quickReplies: ["Página con servicios y precios", "Recibir reservas por WhatsApp", "Automatizar citas y recordatorios", "No estoy seguro/a"]
+        },
+        otro: {
+          text: `Gracias, ${nombre}. Para ${negocio}, ¿qué te ayudaría más en este momento?`,
+          placeholder: "Ej: una página para que me contacten...",
+          quickReplies: ["Una página web", "Automatizar tareas", "Página web + automatización", "No estoy seguro/a"]
+        }
+      };
+
+      const objetivoMap = {
+        restaurante: {
+          text: `Entendido. Si esto quedara funcionando para ${negocio}, ¿qué cambio te gustaría ver?`,
+          placeholder: "Ej: recibir más reservas y responder más rápido...",
+          quickReplies: ["Recibir más reservas", "Recibir más pedidos", "Responder más rápido", "Verme más profesional"]
+        },
+        tienda: {
+          text: `Entendido. Si esto quedara funcionando para ${negocio}, ¿qué cambio te gustaría ver?`,
+          placeholder: "Ej: que más personas pregunten por mis productos...",
+          quickReplies: ["Recibir más consultas", "Vender con más facilidad", "Responder más rápido", "Verme más profesional"]
+        },
+        taller: {
+          text: `Entendido. Si esto quedara funcionando para ${negocio}, ¿qué cambio te gustaría ver?`,
+          placeholder: "Ej: organizar mejor las citas y cotizaciones...",
+          quickReplies: ["Recibir más cotizaciones", "Organizar mejor las citas", "Ahorrar tiempo", "Verme más profesional"]
+        },
+        belleza: {
+          text: `Entendido. Si esto quedara funcionando para ${negocio}, ¿qué cambio te gustaría ver?`,
+          placeholder: "Ej: llenar más espacios en la agenda...",
+          quickReplies: ["Tener más citas", "Organizar mejor la agenda", "Responder más rápido", "Verme más profesional"]
+        },
+        otro: {
+          text: `Entendido. Si esto quedara funcionando para ${negocio}, ¿qué cambio te gustaría ver?`,
+          placeholder: "Ej: que más personas me contacten...",
+          quickReplies: ["Recibir más clientes", "Que me contacten fácil", "Ahorrar tiempo", "Verme más profesional"]
+        }
+      };
+
+      const detalleMap = {
+        restaurante: { text: `Para ajustar bien la propuesta de ${negocio}, ¿qué te gustaría mostrar o resolver primero? Por ejemplo: menú, reservas, pedidos o ubicación.`, placeholder: "Ej: menú, reservas por WhatsApp y ubicación..." },
+        tienda:      { text: `Para ajustar bien la propuesta de ${negocio}, ¿qué te gustaría mostrar o resolver primero? Por ejemplo: catálogo, preguntas frecuentes o pedidos.`, placeholder: "Ej: catálogo de productos y pedidos por WhatsApp..." },
+        taller:      { text: `Para ajustar bien la propuesta de ${negocio}, ¿qué te gustaría mostrar o resolver primero? Por ejemplo: servicios, cotizaciones o agenda.`, placeholder: "Ej: lista de servicios y solicitud de cotización..." },
+        belleza:     { text: `Para ajustar bien la propuesta de ${negocio}, ¿qué te gustaría mostrar o resolver primero? Por ejemplo: servicios, precios, agenda o recordatorios.`, placeholder: "Ej: servicios, agenda y recordatorios de citas..." },
+        otro:        { text: `Para ajustar bien la propuesta de ${negocio}, ¿qué te gustaría mostrar o resolver primero?`, placeholder: "Ej: mis servicios y un botón de contacto..." }
+      };
+
+      return [
+        { id: "nombre",   text: "Hola, soy Kelly. Con gusto te ayudo a dar forma a tu idea. ¿Cómo te llamas?", placeholder: "Tu nombre...", quickReplies: [], minLen: 2, kind: "name" },
+        { id: "negocio",  text: `Mucho gusto, ${nombre}. ¿Cómo se llama tu negocio o emprendimiento?`, placeholder: "Nombre de tu negocio...", quickReplies: [], minLen: 2, kind: "text" },
+        { id: "tipo",     text: `Perfecto. ¿A qué se dedica ${negocio}? Así puedo hacerte preguntas más útiles.`, placeholder: "Ej: restaurante, tienda, taller, belleza...", quickReplies: ["Restaurante", "Tienda", "Taller", "Belleza / estética", "Otro"], minLen: 3, kind: "type" },
+        { id: "necesidad", ...necesidadMap[t], minLen: 10, kind: "detail" },
+        { id: "objetivo",  ...objetivoMap[t],  minLen: 8,  kind: "detail" },
+        { id: "detalle",   ...detalleMap[t],   minLen: 8,  kind: "detail", quickReplies: [] },
+        { id: "plazo",    text: `Por último, ${nombre}, ¿para cuándo te gustaría tenerlo listo? No necesitas una fecha exacta.`, placeholder: "Ej: lo antes posible, en unas semanas...", quickReplies: ["Lo antes posible", "En 2 a 4 semanas", "En 1 a 2 meses", "Aún lo estoy evaluando"], minLen: 4, kind: "text" }
+      ];
+    }
 
     // ===========================
     // ELEMENTOS
@@ -461,10 +553,13 @@
     const stepCounter = document.getElementById("stepCounter");
     const summaryCard = document.getElementById("summaryCard");
     const summaryList = document.getElementById("summaryList");
+    const recommendationBox = document.getElementById("recommendationBox");
     const waBtn = document.getElementById("waBtn");
     const chatInputArea = document.getElementById("chatInputArea");
     const startBtn = document.getElementById("startBtn");
     const restartBtn = document.getElementById("restartBtn");
+    const backBtn = document.getElementById("backBtn");
+    const backFromSummaryBtn = document.getElementById("backFromSummaryBtn");
 
     // Sketch
     const sketchBusinessName = document.getElementById("sketchBusinessName");
@@ -491,7 +586,8 @@
         document.getElementById("empezar").scrollIntoView({ behavior: "smooth", block: "start" });
         if (!state.started) {
           state.started = true;
-          setTimeout(() => askCurrentQuestion(), 450);
+          const runId = state.runId;
+          setTimeout(() => { if (runId === state.runId) askCurrentQuestion(); }, 450);
         } else {
           userInput.focus();
         }
@@ -502,20 +598,41 @@
         if (e.key === "Enter") { e.preventDefault(); handleSend(); }
       });
       restartBtn.addEventListener("click", restartChat);
+      backBtn.addEventListener("click", goBackOneStep);
+      backFromSummaryBtn.addEventListener("click", () => {
+        // volver desde el resumen para corregir la última respuesta
+        state.runId++;
+        state.finished = false;
+        state.typing = false;
+        summaryCard.classList.remove("show");
+        chatInputArea.style.display = "block";
+        removeLastKellyMessage();
+        state.step = Math.max(0, currentQuestions().length - 1);
+        // limpiar la última respuesta para que el usuario la reescriba con contexto
+        const q = currentQuestion();
+        if (q) {
+          const prev = state.answers[q.id] || "";
+          userInput.value = prev;
+          askCurrentQuestion(true);
+        } else {
+          askCurrentQuestion(true);
+        }
+      });
 
       setupReveal();
-      addMessage("kelly", "Hola 👋 Soy Kelly. Cuando estés listo/a, presiona <strong>“Contarle mi idea a Kelly”</strong> o escribe tu nombre para comenzar.");
+      addMessage("kelly", "Hola, soy Kelly. Cuando estés listo, presiona <strong>“Contarle mi idea a Kelly”</strong> o escribe tu nombre para comenzar.");
+      updateProgress();
     }
 
+    // ===========================
+    // UTILIDADES UI
+    // ===========================
     function typeWriter(element, text, speed, callback) {
       let i = 0;
       element.textContent = "";
       (function tick() {
-        if (i < text.length) {
-          element.textContent += text.charAt(i);
-          i++;
-          setTimeout(tick, speed);
-        } else if (callback) { callback(); }
+        if (i < text.length) { element.textContent += text.charAt(i); i++; setTimeout(tick, speed); }
+        else if (callback) { callback(); }
       })();
     }
 
@@ -529,7 +646,10 @@
       container.appendChild(cursor);
       state.typing = true;
       sendBtn.disabled = true;
+      userInput.disabled = true;
+      const runId = state.runId;
       (function tick() {
+        if (runId !== state.runId) { cursor.remove(); return; }
         if (i < text.length) {
           textNode.textContent += text.charAt(i);
           i++;
@@ -539,6 +659,8 @@
           cursor.remove();
           state.typing = false;
           sendBtn.disabled = false;
+          userInput.disabled = false;
+          userInput.focus({ preventScroll: true });
           if (callback) callback();
         }
       })();
@@ -555,37 +677,36 @@
     }
 
     function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    function personalize(text) {
-      return text
-        .replace("{nombre}", escapeHTML(state.answers.nombre || ""))
-        .replace("{negocio}", escapeHTML(state.answers.negocio || "tu negocio"));
-    }
+    function currentQuestions() { return getQuestions(); }
+    function currentQuestion() { return currentQuestions()[state.step]; }
 
-    function askCurrentQuestion() {
-      if (state.step >= questions.length) { finishChat(); return; }
-      const q = questions[state.step];
-      const questionText = personalize(q.text);
+    // ===========================
+    // FLUJO DEL CHAT
+    // ===========================
+    function askCurrentQuestion(isCorrection) {
+      const qs = currentQuestions();
+      if (state.step >= qs.length) { finishChat(); return; }
+      const q = qs[state.step];
+      const prefix = isCorrection ? "Claro, podemos ajustar esta respuesta. " : "";
+      const text = prefix + q.text;
       const textEl = addMessage("kelly", "");
-      typeWriterHTML(textEl, questionText, 16, () => {
-        renderQuickReplies(q.quickReplies);
-        userInput.placeholder = q.placeholder;
-        userInput.focus();
+      const runId = state.runId;
+      typeWriterHTML(textEl, text, 16, () => {
+        if (runId !== state.runId) return;
+        renderQuickReplies(q.quickReplies || []);
+        userInput.placeholder = q.placeholder || "Escribe tu respuesta...";
+        userInput.value = state.answers[q.id] || "";
+        updateProgress();
+        updateBackVisibility();
       });
-      updateProgress();
     }
 
     function renderQuickReplies(replies) {
       quickReplies.innerHTML = "";
-      if (!replies || !replies.length) return;
-      replies.forEach(reply => {
+      (replies || []).forEach(reply => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "chip";
@@ -595,51 +716,162 @@
       });
     }
 
+    function isTooShort(value, q) {
+      const v = value.trim();
+      if (v.length < (q.minLen || 2)) return true;
+      const words = v.split(/\s+/).filter(Boolean);
+      if (q.kind === "detail" && words.length < 2 && v.length < 14) return true;
+      // Respuestas confusas/genéricas muy cortas
+      const vague = ["si", "no", "ok", "ya", "nose", "no se", "mmm", "nada", "hola", "bien"];
+      if (q.kind === "detail" && vague.includes(v.toLowerCase())) return true;
+      return false;
+    }
+
+    function gentleClarification(q) {
+      const nombre = state.answers.nombre ? state.answers.nombre + ", " : "";
+      const negocio = state.answers.negocio ? state.answers.negocio : "tu negocio";
+      const map = {
+        nombre: "¿Me podrías decir tu nombre? Así puedo dirigirme a ti con más cercanía.",
+        negocio: `${nombre}¿me compartes el nombre de tu negocio o emprendimiento? Si aún no tiene nombre, puedes escribir "Aún sin nombre".`,
+        tipo: `${nombre}¿me cuentas a qué se dedica ${negocio}? Por ejemplo: restaurante, tienda, taller, belleza u otro.`,
+        necesidad: `${nombre}con un poco más de detalle, ¿qué te gustaría resolver en ${negocio}? Así puedo recomendarte la opción más adecuada.`,
+        objetivo: `${nombre}¿qué resultado te gustaría conseguir con esto? Por ejemplo: más contactos, más reservas o ahorrar tiempo en la atención.`,
+        detalle: `${nombre}¿qué sería lo más importante para empezar en ${negocio}? Un pequeño detalle me ayuda a entender mejor tu prioridad.`,
+        plazo: `${nombre}¿tienes en mente un plazo aproximado? Puede ser algo general, como "en unas semanas" o "aún lo estoy evaluando".`
+      };
+      return map[q.id] || `${nombre}¿me das un poco más de detalle para entenderte mejor?`;
+    }
+
     function handleSend() {
       if (state.typing || state.finished) return;
       const value = userInput.value.trim();
       if (!value) { userInput.focus(); return; }
       if (!state.started) state.started = true;
-      if (state.step >= questions.length) return;
 
-      const currentQuestion = questions[state.step];
-      state.answers[currentQuestion.id] = value;
+      const q = currentQuestion();
+      if (!q) return;
+
+      // Validación amable (sin sonar robótico)
+      if (isTooShort(value, q)) {
+        addMessage("user", escapeHTML(value));
+        userInput.value = "";
+        quickReplies.innerHTML = "";
+        const textEl = addMessage("kelly", "");
+        typeWriterHTML(textEl, gentleClarification(q), 16, () => {
+          renderQuickReplies(q.quickReplies || []);
+          userInput.placeholder = q.placeholder || "Escribe tu respuesta...";
+          updateBackVisibility();
+        });
+        return;
+      }
+
+      // Guardar respuesta
+      state.answers[q.id] = value;
+      if (q.id === "tipo") {
+        state.profile = detectProfile(value);
+      }
+
       addMessage("user", escapeHTML(value));
       userInput.value = "";
       quickReplies.innerHTML = "";
-      updateSketch(currentQuestion.id, value);
+      updateSketch(q.id, value);
 
       state.step++;
       updateProgress();
 
+      const runId = state.runId;
       setTimeout(() => {
-        if (state.step < questions.length) {
-          const bridge = getBridgeMessage(currentQuestion.id);
+        if (runId !== state.runId) return;
+        if (state.step < currentQuestions().length) {
+          const bridge = getBridgeMessage(q.id);
           if (bridge) {
             const bridgeEl = addMessage("kelly", "");
-            typeWriterHTML(bridgeEl, bridge, 14, () => { setTimeout(askCurrentQuestion, 350); });
+            typeWriterHTML(bridgeEl, bridge, 14, () => { if (runId !== state.runId) return; setTimeout(() => { if (runId !== state.runId) return; askCurrentQuestion(); }, 300); });
           } else {
             askCurrentQuestion();
           }
         } else {
           finishChat();
         }
-      }, 350);
+      }, 300);
     }
 
     function getBridgeMessage(id) {
-      const bridges = { nombre: "Perfecto.", negocio: "Bonito nombre.", tipo: "Entendido.", necesidad: "Eso me da una buena idea.", objetivo: "Muy buen objetivo." };
+      const nombre = state.answers.nombre || "";
+      const negocio = state.answers.negocio || "tu negocio";
+      const bridges = {
+        nombre: `Gracias, ${nombre}. Es un gusto hablar contigo.`,
+        negocio: `Perfecto, ${negocio} es un buen punto de partida.`,
+        tipo: `Gracias por contármelo. Eso me ayuda a orientarte mejor para ${negocio}.`,
+        necesidad: `Entendido, ${nombre}. Ya tengo una idea más clara de lo que ${negocio} necesita.`,
+        objetivo: "Ese objetivo tiene mucho sentido para tu negocio.",
+        detalle: `Muy útil. Ese detalle me ayuda a pensar en algo que realmente le sirva a ${negocio}.`
+      };
       return bridges[id] || "";
     }
 
+    function detectProfile(tipo) {
+      const t = (tipo || "").toLowerCase();
+      if (t.match(/restaurante|comida|caf[eé]|bar|panader|pizzer|arepa|helader|food/)) return "restaurante";
+      if (t.match(/tienda|venta|ropa|almac[eé]n|boutique|ferreter|papeler|miscel|dulc|accesor/)) return "tienda";
+      if (t.match(/taller|mec[aá]nic|repara|tecnic|servicio t[eé]cnico|carpinter|metalmec/)) return "taller";
+      if (t.match(/belleza|est[eé]tic|salud|spa|peluquer|barber|uñas|manicure|maquillaje|odont/)) return "belleza";
+      return "otro";
+    }
+
+    function removeLastKellyMessage() {
+      // Remove the last Kelly message (usually the final summary prompt)
+      const msgs = chatMessages.querySelectorAll('.msg.kelly');
+      if (msgs.length) msgs[msgs.length - 1].remove();
+    }
+
+    function goBackOneStep() {
+      if (state.typing || !state.started) return;
+      if (state.step <= 0) return;
+      state.runId++;
+
+      // Remove last Kelly question and last user answer to let them correct
+      const last = chatMessages.lastElementChild;
+      if (last && last.classList.contains('kelly')) last.remove();
+      const last2 = chatMessages.lastElementChild;
+      if (last2 && last2.classList.contains('user')) last2.remove();
+      // also remove bridge if present
+      const last3 = chatMessages.lastElementChild;
+      if (last3 && last3.classList.contains('kelly')) {
+        const txt = last3.textContent || "";
+        if (txt.length < 140) last3.remove();
+      }
+
+      state.step = state.step - 1;
+      // If correcting type, reset profile to default until re-answered
+      const q = currentQuestion();
+      if (q && q.id === 'tipo') { state.profile = 'otro'; }
+      const prev = q ? (state.answers[q.id] || "") : "";
+      updateProgress();
+      askCurrentQuestion(true);
+      // prefill after a small delay (typeWriter sets value)
+      setTimeout(() => { if (q) userInput.value = prev; }, 50);
+    }
+
+    function updateBackVisibility() {
+      const canGoBack = state.started && !state.typing && state.step > 0 && !state.finished;
+      backBtn.style.display = canGoBack ? "inline-flex" : "none";
+    }
+
     function updateProgress() {
-      const total = questions.length;
+      const total = currentQuestions().length;
       const done = Math.min(state.step, total);
       const percent = Math.round((done / total) * 100);
       progressFill.style.width = percent + "%";
       progressPercent.textContent = percent + "%";
-      stepCounter.textContent = state.finished ? "Completado" : ("Paso " + Math.min(done + 1, total) + " de " + total);
-      if (state.finished) { progressFill.style.width = "100%"; progressPercent.textContent = "100%"; }
+      if (state.finished) {
+        stepCounter.textContent = "Completado";
+        progressFill.style.width = "100%";
+        progressPercent.textContent = "100%";
+      } else {
+        stepCounter.textContent = "Paso " + Math.min(done + 1, total) + " de " + total;
+      }
+      updateBackVisibility();
     }
 
     // ===========================
@@ -663,28 +895,33 @@
     }
 
     function applyTypeSketch(tipo) {
-      const t = tipo.toLowerCase();
+      const t = (tipo || "").toLowerCase();
       let cta = "Quiero más información";
       let b1 = { icon: "🌐", label: "Tu página web", active: true };
       let b2 = { icon: "💬", label: "Contacto fácil", active: true };
       let b3 = { icon: "⚡", label: "Tareas automáticas", active: false };
 
-      if (t.includes("restaurante") || t.includes("comida")) {
+      if (t.match(/restaurante|comida|caf|bar|panader|pizzer|arepa|food/)) {
         cta = "Ver menú / Reservar";
         b1 = { icon: "🍽️", label: "Menú o servicios", active: true };
         b2 = { icon: "📍", label: "Ubicación y horarios", active: true };
         b3 = { icon: "💬", label: "Reservas por WhatsApp", active: true };
-      } else if (t.includes("tienda") || t.includes("venta")) {
+      } else if (t.match(/tienda|venta|ropa|almac|boutique|accesor/)) {
         cta = "Ver productos";
         b1 = { icon: "🛍️", label: "Tus productos", active: true };
-        b2 = { icon: "💳", label: "Consultas fáciles", active: true };
+        b2 = { icon: "💬", label: "Consultas fáciles", active: true };
         b3 = { icon: "📦", label: "Pedidos por WhatsApp", active: true };
-      } else if (t.includes("salud") || t.includes("belleza") || t.includes("estética") || t.includes("estetica")) {
+      } else if (t.match(/taller|mec|repara|tecnic|carpinter/)) {
+        cta = "Pedir una cotización";
+        b1 = { icon: "🧰", label: "Servicios del taller", active: true };
+        b2 = { icon: "📝", label: "Cotizaciones rápidas", active: true };
+        b3 = { icon: "📅", label: "Agenda y recordatorios", active: true };
+      } else if (t.match(/belleza|estet|salud|spa|peluquer|barber|uñas|odont/)) {
         cta = "Agendar una cita";
         b1 = { icon: "✨", label: "Tus servicios", active: true };
         b2 = { icon: "📅", label: "Agenda de citas", active: true };
-        b3 = { icon: "💬", label: "Consultas rápidas", active: true };
-      } else if (t.includes("servicio")) {
+        b3 = { icon: "💬", label: "Consultas por WhatsApp", active: true };
+      } else if (t.match(/servicio/)) {
         cta = "Pedir información";
         b1 = { icon: "🧰", label: "Servicios claros", active: true };
         b2 = { icon: "⭐", label: "Confianza y claridad", active: true };
@@ -696,33 +933,33 @@
     }
 
     function applyNeedSketch(necesidad) {
-      const n = necesidad.toLowerCase();
+      const n = (necesidad || "").toLowerCase();
       let b1, b2, b3;
       if (n.includes("ambas") || (n.includes("web") && n.includes("automat"))) {
         b1 = { icon: "🌐", label: "Página web", active: true };
         b2 = { icon: "💬", label: "Contacto fácil", active: true };
         b3 = { icon: "⚡", label: "Automatización", active: true };
-        sketchSub.textContent = "Una web que te presente bien y automatizaciones que te ahorren tiempo.";
+        sketchSub.textContent = "Una página clara para presentarte y automatizaciones para responder con más agilidad.";
       } else if (n.includes("automat")) {
         b1 = { icon: "⚙️", label: "Proceso automático", active: true };
         b2 = { icon: "⏱️", label: "Ahorro de tiempo", active: true };
-        b3 = { icon: "📩", label: "Mensajes/respuestas", active: true };
-        sketchSub.textContent = "Menos tareas repetitivas, más tiempo para atender tu negocio.";
-      } else if (n.includes("web") || n.includes("página") || n.includes("pagina")) {
+        b3 = { icon: "📩", label: "Mensajes y seguimiento", active: true };
+        sketchSub.textContent = "Menos tareas repetitivas y más tiempo para atender a tus clientes.";
+      } else if (n.includes("web") || n.includes("página") || n.includes("pagina") || n.includes("mostrar")) {
         b1 = { icon: "🌐", label: "Página web", active: true };
         b2 = { icon: "📱", label: "Se ve bien en celular", active: true };
         b3 = { icon: "💬", label: "Botón de WhatsApp", active: true };
-        sketchSub.textContent = "Una página clara para que las personas entiendan tu negocio y te contacten.";
-      } else if (n.includes("no estoy seguro") || n.includes("no se")) {
-        b1 = { icon: "🧭", label: "Claridad primero", active: true };
-        b2 = { icon: "🌐", label: "Opciones web", active: true };
-        b3 = { icon: "⚡", label: "Opciones automáticas", active: true };
-        sketchSub.textContent = "No pasa nada. Podemos definir juntos la mejor opción para tu negocio.";
+        sketchSub.textContent = "Una página clara para que las personas entiendan tu negocio y te contacten con facilidad.";
+      } else if (n.includes("no estoy seguro") || n.includes("no se") || n.includes("no sé")) {
+        b1 = { icon: "🧭", label: "Definir la mejor opción", active: true };
+        b2 = { icon: "🌐", label: "Presencia web", active: true };
+        b3 = { icon: "⚡", label: "Automatización útil", active: true };
+        sketchSub.textContent = "Podemos empezar por lo más importante y construir a partir de ahí.";
       } else {
         b1 = { icon: "✨", label: "Solución a la medida", active: true };
         b2 = { icon: "💬", label: "Contacto fácil", active: true };
         b3 = { icon: "📈", label: "Lista para crecer", active: true };
-        sketchSub.textContent = "Una solución pensada para lo que tu negocio necesita.";
+        sketchSub.textContent = "Una solución pensada para lo que tu negocio necesita ahora.";
       }
       setBlock(block1, b1); setBlock(block2, b2); setBlock(block3, b3);
       pulseSketch(document.getElementById("sketchPage"));
@@ -730,7 +967,6 @@
 
     function updateSketch(field, value) {
       const safe = escapeHTML(value);
-
       if (field === "nombre") {
         sketchSub.textContent = "Hola " + value + ". Vamos a dar forma a una idea que conecte con tus clientes.";
         pulseSketch(sketchSub);
@@ -739,7 +975,7 @@
         sketchBusinessName.textContent = value;
         sketchHeading.textContent = value + ", más cerca de tus clientes";
         sketchUrl.textContent = "www." + slugify(value) + ".com";
-        sketchIcon.textContent = value.trim().charAt(0).toUpperCase() || "✦";
+        sketchIcon.textContent = value.trim().charAt(0).toUpperCase() || "K";
         pulseSketch(sketchBusinessName);
         pulseSketch(sketchHeading);
       }
@@ -757,12 +993,59 @@
         sketchSub.textContent = value;
         pulseSketch(document.getElementById("sketchGoal"));
       }
+      if (field === "detalle") {
+        // Mostrar detalle como parte del subtítulo del boceto
+        sketchSub.textContent = "Prioridad: " + value;
+        pulseSketch(sketchSub);
+      }
       if (field === "plazo") {
         sketchCta.textContent = "Hablemos por WhatsApp";
         const goalEl = document.getElementById("sketchGoal");
         goalEl.innerHTML = '<span>🎯</span><span><strong>Objetivo:</strong> ' + escapeHTML(state.answers.objetivo || "Definirlo juntos") + '<br><span style="color:#7a7a60; font-size:0.68rem;">Plazo ideal: ' + safe + '</span></span>';
         pulseSketch(goalEl);
       }
+    }
+
+    // ===========================
+    // RECOMENDACIÓN
+    // ===========================
+    function buildRecommendation() {
+      const a = state.answers;
+      const n = (a.necesidad || "").toLowerCase();
+      const nombre = a.nombre || "Hola";
+      const negocio = a.negocio || "tu negocio";
+      const wantsAutomation = n.includes("automat") || n.includes("recordatorio") || n.includes("respuestas") || n.includes("citas");
+      const wantsWeb = n.includes("web") || n.includes("página") || n.includes("pagina") || n.includes("mostrar") || n.includes("catálogo") || n.includes("catalogo") || n.includes("menú") || n.includes("menu") || n.includes("servicios");
+      const unsure = n.includes("no estoy seguro") || n.includes("no sé") || n.includes("no se");
+
+      let title = "";
+      let reason = "";
+
+      if (unsure) {
+        title = "Empezar por una página web clara con contacto por WhatsApp";
+        reason = `${nombre}, para ${negocio} suele ser una buena base comenzar por una página sencilla que explique lo que ofrecen y facilite el contacto. Así tus clientes entienden rápido cómo puedes ayudarlos y, cuando lo necesites, podemos añadir automatizaciones sobre esa base.`;
+      } else if (wantsWeb && wantsAutomation) {
+        title = "Página web + automatización básica";
+        reason = `${nombre}, por lo que me contaste sobre ${negocio}, lo más útil sería combinar una página web que genere confianza con una automatización sencilla para atender consultas o solicitudes. De esta forma atraes personas interesadas y respondes con más orden, sin cargar tu día a día.`;
+      } else if (wantsAutomation && !wantsWeb) {
+        title = "Automatización enfocada en ahorro de tiempo";
+        reason = `${nombre}, como tu prioridad principal para ${negocio} es agilizar tareas, conviene empezar por una automatización que reduzca respuestas repetitivas o facilite la organización. Así puedes notar un alivio en tu rutina desde el inicio y luego sumar una página web si hace falta.`;
+      } else {
+        title = "Página web profesional con contacto directo";
+        reason = `${nombre}, para ${negocio} una página web clara puede ayudarte a mostrar tus servicios con confianza y a que más personas te contacten con facilidad. Es un primer paso sólido que responde a lo que buscas: ${a.objetivo || "dar mejor presencia a tu negocio"}.`;
+      }
+
+      // Ajuste por tipo de negocio
+      const profileExtras = {
+        restaurante: " Para un restaurante, destacar el menú, la ubicación y un acceso rápido a reservas o pedidos suele marcar la diferencia.",
+        tienda: " Para una tienda, mostrar productos y facilitar el pedido por mensaje ayuda a que más personas den el siguiente paso.",
+        taller: " Para un taller, explicar servicios y facilitar cotizaciones genera confianza y ahorra idas y vueltas.",
+        belleza: " Para un negocio de belleza, dejar claros los servicios y facilitar la reserva de citas hace que el contacto sea más simple.",
+        otro: ""
+      };
+      reason += profileExtras[state.profile] || "";
+
+      return { title, reason };
     }
 
     // ===========================
@@ -773,22 +1056,27 @@
       updateProgress();
       chatInputArea.style.display = "none";
       quickReplies.innerHTML = "";
-      const finalText = "¡Listo, " + state.answers.nombre + "! Ya tengo lo que necesito para entender tu idea. Revisa el resumen y envíamelo por WhatsApp cuando quieras.";
+
+      const nombre = state.answers.nombre || "";
+      const finalText = `Listo, ${nombre}. Ya tengo lo que necesito para entender tu idea. Preparé una recomendación y el resumen para que lo revises con calma antes de enviarlo por WhatsApp.`;
       const textEl = addMessage("kelly", "");
       typeWriterHTML(textEl, finalText, 16, () => { showSummary(); });
     }
 
-    function buildWhatsAppMessage() {
+    function buildWhatsAppMessage(recommendation) {
       const a = state.answers;
       return [
-        "Hola, soy " + a.nombre + ".",
-        "Tengo un negocio llamado " + a.negocio + " (" + a.tipo + ").",
-        "",
-        "Lo que necesito: " + a.necesidad + ".",
-        "Mi objetivo: " + a.objetivo + ".",
-        "Plazo ideal: " + a.plazo + ".",
-        "",
-        "Me gustaría recibir más información."
+        `Hola, soy ${a.nombre}.`,
+        `Tengo un negocio llamado ${a.negocio} (${a.tipo}).`,
+        ``,
+        `Lo que necesito: ${a.necesidad}.`,
+        `Mi objetivo: ${a.objetivo}.`,
+        `Lo más importante para empezar: ${a.detalle}.`,
+        `Plazo ideal: ${a.plazo}.`,
+        ``,
+        `Recomendación sugerida en la página: ${recommendation.title}.`,
+        ``,
+        `Me gustaría recibir más información.`
       ].join("\n");
     }
 
@@ -796,19 +1084,27 @@
 
     function showSummary() {
       const a = state.answers;
+      const rec = buildRecommendation();
+
+      recommendationBox.innerHTML =
+        '<span class="rec-label">Recomendación para ' + escapeHTML(a.negocio || "tu negocio") + '</span>' +
+        '<p class="rec-title">' + escapeHTML(rec.title) + '</p>' +
+        '<p class="rec-reason">' + escapeHTML(rec.reason) + '</p>';
+
       const items = [
         { label: "Nombre", value: a.nombre },
         { label: "Negocio", value: a.negocio },
         { label: "Tipo de negocio", value: a.tipo },
         { label: "Qué necesita", value: a.necesidad },
         { label: "Objetivo", value: a.objetivo },
+        { label: "Prioridad inicial", value: a.detalle },
         { label: "Plazo", value: a.plazo }
       ];
       summaryList.innerHTML = items.map(item =>
         '<li><span class="label">' + item.label + '</span>' + escapeHTML(item.value) + '</li>'
       ).join("");
 
-      const message = buildWhatsAppMessage();
+      const message = buildWhatsAppMessage(rec);
       const waUrl = "https://wa.me/" + encodeURIComponent(cleanNumber(WHATSAPP_NUMBER)) + "?text=" + encodeURIComponent(message);
       waBtn.href = waUrl;
 
@@ -817,12 +1113,16 @@
     }
 
     function restartChat() {
+      state.runId++;
       state.step = 0;
       state.finished = false;
       state.started = true;
-      state.answers = { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", plazo: "" };
+      state.typing = false;
+      state.profile = "otro";
+      state.answers = { nombre: "", negocio: "", tipo: "", necesidad: "", objetivo: "", detalle: "", plazo: "" };
       chatMessages.innerHTML = "";
       summaryList.innerHTML = "";
+      recommendationBox.innerHTML = "";
       summaryCard.classList.remove("show");
       chatInputArea.style.display = "block";
       quickReplies.innerHTML = "";
@@ -850,10 +1150,7 @@
       const elements = document.querySelectorAll(".reveal");
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
         });
       }, { threshold: 0.12 });
       elements.forEach(el => observer.observe(el));
